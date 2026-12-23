@@ -1,0 +1,12 @@
+services:
+  bfedws:
+    container_name: bfedws
+    image: bfedws
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    # Bound to loopback only. Do not change this to 0.0.0.0. See the README:
+    # exposing a Brainfuck HTTP server to the internet would be a choice.
+    ports:
+      - "127.0.0.1:8080:8080"
