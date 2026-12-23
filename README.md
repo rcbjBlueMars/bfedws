@@ -49,6 +49,12 @@ server is emitted by a small macro-assembler, `tools/bfasm.py`, from
 [`bf/httpd.bf`](bf/httpd.bf) and is exactly what the compiler builds — the repo
 contains real Brainfuck, not a stand-in. Regenerate it with `make gen`.
 
+**Want to see what it's doing?** There's a step-by-step annotated walkthrough —
+pairing each phase with plain English, pseudo-code, and the real Brainfuck it
+emits — in [`docs/httpd.annotated.md`](docs/httpd.annotated.md) (and a styled
+[`docs/httpd.annotated.html`](docs/httpd.annotated.html) for browsers). Both are
+generated from the server's own source by `make annotate`, so they can't drift.
+
 ## Routes
 
 | Path       | Response                                             |

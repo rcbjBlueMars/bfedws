@@ -14,10 +14,13 @@ gen: image
 	$(RUN) sh -c 'python3 tools/gen_httpd.py > bf/httpd.bf'
 	@echo "bf/httpd.bf: $$(wc -c < bf/httpd.bf) bytes of Brainfuck"
 
-# Render the annotated walkthrough (docs/httpd.annotated.html).
+# Render the annotated walkthrough (HTML for browsers, Markdown for GitHub).
 annotate: image
-	$(RUN) sh -c 'mkdir -p docs && python3 tools/annotate.py > docs/httpd.annotated.html'
+	$(RUN) sh -c 'mkdir -p docs && \
+	  python3 tools/annotate.py --format html > docs/httpd.annotated.html && \
+	  python3 tools/annotate.py --format md   > docs/httpd.annotated.md'
 	@echo "docs/httpd.annotated.html: $$(wc -c < docs/httpd.annotated.html) bytes"
+	@echo "docs/httpd.annotated.md:   $$(wc -c < docs/httpd.annotated.md) bytes"
 
 # Compile the committed Brainfuck to a static binary (inside a container).
 build: image
